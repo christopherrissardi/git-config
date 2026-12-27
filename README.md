@@ -1,109 +1,85 @@
-## 🇺🇸 English Version
+<div align="center">
 
-# 🚀 Auto Git & SSH Setup Script
+# ⚙️ Git Config & SSH Setup
 
-A fast, interactive, and automated bash script to configure Git and generate SSH keys for GitHub on Debian/Ubuntu-based systems.
+**Interactive Bash automation script to configure Git identity, productivity aliases, and `ed25519` SSH keys for GitHub on Debian/Ubuntu.**
 
-This script eliminates the manual setup process for new environments, ensuring your Git identity is configured, useful aliases are set, and your SSH key is ready for secure communication with GitHub.
+[![Language: Bash](https://img.shields.io/badge/Language-Bash-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Platform: Debian / Ubuntu](https://img.shields.io/badge/Platform-Debian%20%2F%20Ubuntu-A81D33?style=for-the-badge&logo=debian&logoColor=white)](https://www.debian.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-## ✨ Features
-* **Interactive Prompt:** Asks for your GitHub Username and Email with validation.
-* **Auto-Installation:** Checks if Git is installed and installs it automatically via `apt` if missing.
-* **Global Configuration:** Sets your Git name, email, UI colors, and sets `nano` as the default editor.
-* **Smart Aliases:** Pre-configures productivity-boosting Git aliases.
-* **SSH Key Generation:** Automatically generates a secure `ed25519` SSH key (if one doesn't already exist).
-* **Agent Persistence:** Starts the `ssh-agent` and adds it to your `~/.bashrc` so you don't have to type your passphrase every time you open a new terminal.
+[Overview](#-overview) • [Features](#-features) • [Prerequisites](#-prerequisites) • [Usage](#-usage) • [License](#-license)
 
-## 🛠️ Prerequisites
-* A Debian/Ubuntu-based Linux distribution (uses `apt` package manager).
-* `sudo` privileges (only required if Git needs to be installed).
-
-## 🚀 How to Use
-
-### 1. Download the script
-Save the script to your machine as `git_setup.sh`.
-
-### 2. Grant execution permissions
-Make the script executable by running the following command in your terminal:
-```bash
-chmod +x git_setup.sh
-
-```
-
-### 3. Run the script
-
-Execute the script and follow the on-screen prompts:
-
-```bash
-./git_setup.sh
-
-```
-
-### 4. Add the SSH key to GitHub
-
-Once the script finishes, it will print your new public SSH key to the terminal.
-Copy the entire key and paste it into your [GitHub SSH Settings](https://github.com/settings/keys).
-
-## 💡 Configured Git Aliases
-
-This script sets up the following handy shortcuts to speed up your workflow:
-
-* `git s` - Displays a short, concise status (`git status -sb`).
-* `git lol` - Displays a clean, colorful, and graphical log history (`git log --oneline --graph --decorate --all`).
-* `git undo` - Undos the last commit while keeping the changes in your staging area (`git reset --soft HEAD~1`).
+</div>
 
 ---
 
-## 🇧🇷 Versão em Português
+## 📖 Overview
 
-# 🚀 Script de Configuração Automática do Git & SSH
+**Git Config** (`git-setup.sh`) eliminates manual post-install setup on fresh Debian/Ubuntu machines or WSL environments. In a single interactive run, it installs Git if needed, validates your GitHub username and email, applies global Git preferences and aliases, generates a modern `ed25519` SSH key pair, and persists `ssh-agent` in `~/.bashrc`.
 
-Um script bash rápido, interativo e automatizado para configurar o Git e gerar chaves SSH para o GitHub em sistemas baseados em Debian/Ubuntu.
+---
 
-Este script elimina o processo manual de configuração em novos ambientes, garantindo que sua identidade do Git seja configurada, aliases úteis sejam criados e sua chave SSH fique pronta para comunicação segura com o GitHub.
+## ✨ Features
 
-## ✨ Funcionalidades
-* **Prompt Interativo:** Solicita seu Nome de Usuário e Email do GitHub com validação.
-* **Instalação Automática:** Verifica se o Git está instalado e faz a instalação via `apt` caso necessário.
-* **Configuração Global:** Define seu nome, email, cores da interface e o `nano` como editor padrão do Git.
-* **Aliases Inteligentes:** Pré-configura atalhos de produtividade para o Git.
-* **Geração de Chave SSH:** Gera automaticamente uma chave SSH `ed25519` super segura (se ainda não existir uma).
-* **Persistência do Agent:** Inicia o `ssh-agent` e o adiciona ao seu `~/.bashrc` para que a chave seja carregada automaticamente em novos terminais.
+| Feature | Description |
+| :--- | :--- |
+| **💬 Interactive Validation** | Prompts for your GitHub username and email with non-empty input validation |
+| **📦 Auto-Installation** | Checks if `git` is installed and installs it automatically via `apt` if missing |
+| **🎨 Global Git Defaults** | Configures `user.name`, `user.email`, colored terminal output, and `nano` as default editor |
+| **⚡ Productivity Aliases** | Sets up convenient global Git shortcuts for faster daily workflows |
+| **🔐 `ed25519` SSH Keygen** | Generates a secure `~/.ssh/id_ed25519` key pair (skipping if one already exists) |
+| **🔄 Persistent `ssh-agent`** | Configures `~/.bashrc` to keep your SSH agent active across terminal sessions |
 
-## 🛠️ Pré-requisitos
-* Uma distribuição Linux baseada em Debian/Ubuntu (utiliza o gerenciador de pacotes `apt`).
-* Privilégios de `sudo` (necessário apenas se o Git precisar ser instalado).
+---
 
-## 🚀 Como Usar
+## 📂 Project Structure
 
-### 1. Baixe o script
-Salve o script na sua máquina com o nome `git_setup.sh`.
-
-### 2. Dê permissão de execução
-Torne o script executável rodando o comando abaixo no terminal:
-```bash
-chmod +x git_setup.sh
-
+```text
+git-config/
+├── git-setup.sh    # Interactive Git & SSH setup script
+├── LICENSE         # MIT License
+└── README.md       # Project documentation
 ```
 
-### 3. Execute o script
+---
 
-Rode o script e siga as instruções na tela:
+## 🛠️ Prerequisites
 
+- A **Debian / Ubuntu** based Linux distribution (or WSL2 Ubuntu)
+- `sudo` privileges (only needed if `git` is not yet installed)
+
+---
+
+## 🚀 Usage
+
+### 1. Clone or download the script
 ```bash
-./git_setup.sh
-
+git clone https://github.com/christopherrissardi/git-config.git
+cd git-config
 ```
 
-### 4. Adicione a chave SSH no GitHub
+### 2. Make it executable
+```bash
+chmod +x git-setup.sh
+```
 
-Quando o script terminar, ele vai imprimir a sua nova chave SSH pública no terminal.
-Copie a chave inteira e cole nas suas [Configurações de SSH do GitHub](https://github.com/settings/keys).
+### 3. Run the interactive setup
+```bash
+./git-setup.sh
+```
 
-## 💡 Aliases do Git Configurados
+### 4. Add your public key to GitHub
+After the script completes, copy the printed public key (`~/.ssh/id_ed25519.pub`) and add it under **GitHub → Settings → SSH and GPG keys**.
 
-Este script configura os seguintes atalhos práticos para acelerar seu fluxo de trabalho:
+---
 
-* `git s` - Exibe um status curto e direto ao ponto (`git status -sb`).
-* `git lol` - Exibe o histórico de commits em formato de gráfico colorido e limpo (`git log --oneline --graph --decorate --all`).
-* `git undo` - Desfaz o último commit, mas mantém as alterações nos seus arquivos (`git reset --soft HEAD~1`).
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+<div align="center">
+
+Made with ☕ by [**Christopher Rissardi**](https://github.com/christopherrissardi)
+
+</div>
