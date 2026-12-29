@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚙️ Git Config & SSH Setup
+# Git Config & SSH Setup
 
 **Interactive Bash automation script to configure Git identity, productivity aliases, and `ed25519` SSH keys for GitHub on Debian/Ubuntu.**
 
